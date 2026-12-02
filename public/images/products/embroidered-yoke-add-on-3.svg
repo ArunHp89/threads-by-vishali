@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<defs><pattern id="p5bqoq" width="80" height="80" patternUnits="userSpaceOnUse" patternTransform="scale(1)">
+<path d="M0 20 L20 8 L40 20 L60 8 L80 20 M0 60 L20 48 L40 60 L60 48 L80 60" stroke="#FBF7F0" stroke-width="2" fill="none" stroke-dasharray="5 4"/></pattern></defs>
+<rect width="800" height="1000" fill="#E8C9C0"/>
+<path d="M140 1000 L140 360 A260 260 0 0 1 660 360 L660 1000 Z" fill="#FBF7F0"/>
+<ellipse cx="400" cy="935" rx="260" ry="18" fill="#2E2A27" opacity=".08"/>
+<g>
+<path d="M312 170 Q400 205 488 170 L598 225 L648 478 L590 492 L560 338 L578 885 L222 885 L240 338 L210 492 L152 478 L202 225 Z" fill="#4A5468" fill-rule="evenodd"/>
+<path d="M312 170 Q400 205 488 170 L598 225 L648 478 L590 492 L560 338 L578 885 L222 885 L240 338 L210 492 L152 478 L202 225 Z" fill="url(#p5bqoq)" fill-rule="evenodd" opacity="0.9"/>
+</g>
+<path d="M352 182 L400 280 L448 182" fill="none" stroke="#E8C9C0" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
+<path d="M232 845 L568 845" stroke="#E8C9C0" stroke-width="3" stroke-dasharray="7 6"/>
+</svg>

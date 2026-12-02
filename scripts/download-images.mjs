@@ -1,0 +1,197 @@
+#!/usr/bin/env node
+/**
+ * Downloads the curated free stock images (Unsplash License), optimizes them
+ * to WebP at sizes suited to their use, and regenerates:
+ *   - public/images/<folder>/<name>.webp  (+ smaller -<width>.webp variants)
+ *   - image-sources.md                    (credits + licence record)
+ *   - src/data/siteImages.js              (paths, srcset, alt text for the site)
+ *
+ * Usage (from the project root):
+ *   npm i -D sharp
+ *   node scripts/download-images.mjs                 # download + optimize all
+ *   node scripts/download-images.mjs --only hero     # just one folder
+ *   node scripts/download-images.mjs --manifest-only # just rewrite the .md/.js
+ *   node scripts/download-images.mjs --from-raw      # use files you saved by hand
+ *
+ * --from-raw: if a download is blocked, open the photo page, click "Download
+ * free", and save the file into ./raw/ named with the photo ID (the last 11
+ * characters of the page URL), e.g. raw/T-PUQaJ8YEw.jpg. Then run with --from-raw.
+ */
+import fs from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const DATA = JSON.parse(await fs.readFile(path.join(ROOT, "scripts/images.data.json"), "utf8"));
+const args = process.argv.slice(2);
+const only = args.includes("--only") ? args[args.indexOf("--only") + 1] : null;
+const manifestOnly = args.includes("--manifest-only");
+const fromRaw = args.includes("--from-raw");
+const LOG_PATH = path.join(ROOT, "scripts/download-log.json");
+
+// width list: first is the main file; the rest become -<w>.webp variants
+const PRESETS = {
+  hero:      { widths: [2400, 1600, 960], ratio: null,  quality: 78 },
+  portrait:  { widths: [1200, 600],       ratio: 4 / 5, quality: 80 },
+  square:    { widths: [1000, 500],       ratio: 1,     quality: 80 },
+  landscape: { widths: [1600, 800],       ratio: 3 / 2, quality: 80 },
+  texture:   { widths: [1600],            ratio: null,  quality: 70 },
+  small:     { widths: [400],             ratio: 1,     quality: 78 },
+};
+
+const idOf = (slug) => slug.slice(-11);
+const pageUrl = (slug) => `https://unsplash.com/photos/${slug}`;
+const downloadUrl = (slug) => `https://unsplash.com/photos/${idOf(slug)}/download?force=true`;
+const today = () => new Date().toISOString().slice(0, 10);
+
+async function readLog() {
+  try { return JSON.parse(await fs.readFile(LOG_PATH, "utf8")); } catch { return {}; }
+}
+
+async function getSource(item) {
+  if (fromRaw) {
+    const rawDir = path.join(ROOT, "raw");
+    const files = await fs.readdir(rawDir).catch(() => []);
+    const hit = files.find((f) => f.startsWith(idOf(item.slug)));
+    if (!hit) throw new Error(`no raw/${idOf(item.slug)}.* file`);
+    return fs.readFile(path.join(rawDir, hit));
+  }
+  const res = await fetch(downloadUrl(item.slug), { redirect: "follow" });
+  const type = res.headers.get("content-type") || "";
+  if (!res.ok || !type.startsWith("image/")) {
+    throw new Error(`HTTP ${res.status} (${type || "no type"}) — may be Unsplash+ or removed`);
+  }
+  return Buffer.from(await res.arrayBuffer());
+}
+
+async function processImage(sharp, item, buf) {
+  const p = PRESETS[item.preset];
+  const outBase = path.join(ROOT, "public/images", item.file);
+  await fs.mkdir(path.dirname(outBase), { recursive: true });
+  const meta = await sharp(buf).metadata();
+  const written = [];
+  for (const [i, w] of p.widths.entries()) {
+    const width = Math.min(w, meta.width);
+    const height = p.ratio ? Math.round(width / p.ratio) : undefined;
+    const out = i === 0 ? `${outBase}.webp` : `${outBase}-${w}.webp`;
+    const info = await sharp(buf)
+      .rotate()
+      .resize({ width, height, fit: "cover", position: sharp.strategy.attention, withoutEnlargement: true })
+      .webp({ quality: p.quality, effort: 5 })
+      .toFile(out);
+    written.push({ w: info.width, h: info.height, kb: Math.round(info.size / 1024) });
+  }
+  return { sourceWidth: meta.width, sourceHeight: meta.height, outputs: written };
+}
+
+function siteImagesJs(log) {
+  const entries = DATA.map((item) => {
+    const p = PRESETS[item.preset];
+    const base = `/images/${item.file}`;
+    const rec = log[item.file];
+    const main = rec?.outputs?.[0];
+    const srcset = p.widths
+      .map((w, i) => {
+        const actual = rec?.outputs?.[i]?.w ?? w;
+        return `${i === 0 ? `${base}.webp` : `${base}-${w}.webp`} ${actual}w`;
+      })
+      .join(", ");
+    return `  ${JSON.stringify(item.file)}: {
+    src: ${JSON.stringify(`${base}.webp`)},
+    srcSet: ${JSON.stringify(srcset)},
+    width: ${main?.w ?? p.widths[0]},
+    height: ${main?.h ?? (p.ratio ? Math.round(p.widths[0] / p.ratio) : Math.round(p.widths[0] * 0.66))},
+    alt: ${JSON.stringify(item.alt)},
+    stock: true, // Unsplash stock photo for presentation only — not the designer's own work
+    credit: ${JSON.stringify(`Photo by ${item.photographer} on Unsplash`)},
+  },`;
+  });
+  return `// AUTO-GENERATED by scripts/download-images.mjs — edit scripts/images.data.json instead.
+// Every image here is a free stock photo (Unsplash License) used for visual presentation only.
+// Keep the designer's real portfolio and customer orders in /public/images/portfolio/.
+export const siteImages = {
+${entries.join("\n")}
+};
+
+/** Spread onto an <img>: <img {...img("hero/fashion-hero", { sizes: "100vw", eager: true })} /> */
+export function img(key, { sizes = "(max-width: 768px) 100vw, 50vw", eager = false } = {}) {
+  const i = siteImages[key];
+  if (!i) throw new Error(\`Unknown image key: \${key}\`);
+  return {
+    src: i.src,
+    srcSet: i.srcSet,
+    sizes,
+    width: i.width,
+    height: i.height,
+    alt: i.alt,
+    loading: eager ? "eager" : "lazy",
+    decoding: "async",
+    ...(eager ? { fetchPriority: "high" } : {}),
+  };
+}
+`;
+}
+
+function sourcesMd(log) {
+  const folders = [...new Set(DATA.map((d) => d.file.split("/")[0]))];
+  let md = `# Image Sources & Licence Record
+
+All images below are **free stock photographs from Unsplash**, used under the
+[Unsplash License](https://unsplash.com/license): free for commercial and
+non-commercial use, no permission needed, attribution not required (credit given
+here anyway). The licence does not allow selling unaltered copies or compiling
+the photos into a competing stock service. No Unsplash+ (paid) images are used.
+
+> **Presentation only.** These are stock photos for visual atmosphere. They are
+> **not** the designer's own work or completed customer orders, and must not be
+> captioned as such. Her real portfolio photographs go in
+> \`public/images/portfolio/\` and should replace stock images in
+> portfolio/gallery sections as they become available.
+
+Licence checked: ${today()} (Unsplash License page; every photo below was listed
+without the Unsplash+ lock at selection time). Re-check the photo page if a
+download fails, because photographers can remove or relicense photos.
+
+`;
+  for (const folder of folders) {
+    md += `\n## ${folder}\n\n| Local file | Used for | Photographer | Original page | Platform | Licence | Downloaded |\n|---|---|---|---|---|---|---|\n`;
+    for (const item of DATA.filter((d) => d.file.startsWith(folder + "/"))) {
+      const rec = log[item.file];
+      const date = rec?.date ?? "pending";
+      md += `| \`public/images/${item.file}.webp\` | ${item.use} | ${item.photographer} | [${idOf(item.slug)}](${pageUrl(item.slug)}) | Unsplash | Unsplash License | ${date} |\n`;
+    }
+  }
+  md += `\n**Direct download links** (each one opens Unsplash's original-size download and
+counts as a download for the photographer): \`https://unsplash.com/photos/<ID>/download?force=true\`,
+where \`<ID>\` is the 11-character code in the table above.\n`;
+  return md;
+}
+
+async function main() {
+  const log = await readLog();
+  if (!manifestOnly) {
+    const sharp = (await import("sharp")).default;
+    const items = DATA.filter((d) => !only || d.file.startsWith(only + "/"));
+    const failed = [];
+    for (const item of items) {
+      process.stdout.write(`• ${item.file} … `);
+      try {
+        const buf = await getSource(item);
+        const r = await processImage(sharp, item, buf);
+        log[item.file] = { date: today(), id: idOf(item.slug), ...r };
+        console.log(r.outputs.map((o) => `${o.w}x${o.h} ${o.kb}KB`).join(", "));
+      } catch (e) {
+        failed.push(item.file);
+        console.log(`FAILED: ${e.message}`);
+      }
+    }
+    await fs.writeFile(LOG_PATH, JSON.stringify(log, null, 2));
+    if (failed.length) console.log(`\n${failed.length} failed:\n  ${failed.join("\n  ")}`);
+  }
+  await fs.mkdir(path.join(ROOT, "src/data"), { recursive: true });
+  await fs.writeFile(path.join(ROOT, "src/data/siteImages.js"), siteImagesJs(log));
+  await fs.writeFile(path.join(ROOT, "image-sources.md"), sourcesMd(log));
+  console.log("\nWrote src/data/siteImages.js and image-sources.md");
+}
+
+main().catch((e) => { console.error(e); process.exit(1); });

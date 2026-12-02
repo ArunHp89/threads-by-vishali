@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<defs><pattern id="p5ssum" width="80" height="80" patternUnits="userSpaceOnUse" patternTransform="scale(1)">
+<path d="M0 20 L20 8 L40 20 L60 8 L80 20 M0 60 L20 48 L40 60 L60 48 L80 60" stroke="#DCCBB4" stroke-width="2" fill="none" stroke-dasharray="5 4"/></pattern></defs>
+<rect width="800" height="1000" fill="#E9DDCB"/>
+<path d="M140 1000 L140 360 A260 260 0 0 1 660 360 L660 1000 Z" fill="#FBF7F0"/>
+<ellipse cx="400" cy="935" rx="260" ry="18" fill="#2E2A27" opacity=".08"/>
+<g>
+<path d="M190 400 L610 400 Q630 400 630 420 L630 690 Q630 710 610 710 L190 710 Q170 710 170 690 L170 420 Q170 400 190 400 Z" fill="#4A5468" fill-rule="evenodd"/>
+<path d="M190 400 L610 400 Q630 400 630 420 L630 690 Q630 710 610 710 L190 710 Q170 710 170 690 L170 420 Q170 400 190 400 Z" fill="url(#p5ssum)" fill-rule="evenodd" opacity="0.9"/>
+</g>
+<path d="M170 410 L400 585 L630 410" fill="none" stroke="#C9A35B" stroke-width="4" stroke-dasharray="8 6"/>
+<circle cx="250" cy="650" r="11" fill="#FBF7F0" stroke="#C9A35B" stroke-width="2.5"/><circle cx="300" cy="650" r="11" fill="#FBF7F0" stroke="#C9A35B" stroke-width="2.5"/><circle cx="350" cy="650" r="11" fill="#FBF7F0" stroke="#C9A35B" stroke-width="2.5"/><circle cx="400" cy="650" r="11" fill="#FBF7F0" stroke="#C9A35B" stroke-width="2.5"/><circle cx="450" cy="650" r="11" fill="#FBF7F0" stroke="#C9A35B" stroke-width="2.5"/><circle cx="500" cy="650" r="11" fill="#FBF7F0" stroke="#C9A35B" stroke-width="2.5"/><circle cx="550" cy="650" r="11" fill="#FBF7F0" stroke="#C9A35B" stroke-width="2.5"/>
+<circle cx="400" cy="585" r="22" fill="#C9A35B" stroke="#FBF7F0" stroke-width="4"/>
+</svg>

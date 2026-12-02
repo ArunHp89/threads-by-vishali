@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<defs><pattern id="pvg8lm" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="scale(1)">
+<circle cx="12" cy="12" r="3" fill="#B8925A"/><circle cx="52" cy="52" r="3" fill="#B8925A"/>
+<circle cx="52" cy="12" r="1.5" fill="#B8925A"/><circle cx="12" cy="52" r="1.5" fill="#B8925A"/></pattern></defs>
+<rect width="800" height="1000" fill="#FBF7F0"/>
+<path d="M140 1000 L140 360 A260 260 0 0 1 660 360 L660 1000 Z" fill="#E8C9C0"/>
+<ellipse cx="400" cy="935" rx="260" ry="18" fill="#2E2A27" opacity=".08"/>
+<g>
+<path d="M300 330 Q400 405 500 330 L602 372 L642 505 L572 522 L547 452 L547 645 Q400 676 253 645 L253 452 L228 522 L158 505 L198 372 Z" fill="#8C3F45" fill-rule="evenodd"/>
+<path d="M300 330 Q400 405 500 330 L602 372 L642 505 L572 522 L547 452 L547 645 Q400 676 253 645 L253 452 L228 522 L158 505 L198 372 Z" fill="url(#pvg8lm)" fill-rule="evenodd" opacity="0.9"/>
+</g>
+<path d="M330 346 Q400 475 470 346" fill="none" stroke="#B8925A" stroke-width="3.5" stroke-dasharray="7 6"/>
+<path d="M160 498 L230 515 M570 515 L640 498" stroke="#B8925A" stroke-width="3" stroke-dasharray="6 5"/>
+<path d="M262 632 Q400 660 538 632" fill="none" stroke="#B8925A" stroke-width="3" stroke-dasharray="6 5"/>
+</svg>

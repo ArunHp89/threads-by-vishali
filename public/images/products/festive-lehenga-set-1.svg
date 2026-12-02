@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<defs><pattern id="pbq5qv" width="80" height="80" patternUnits="userSpaceOnUse" patternTransform="scale(1)">
+<g fill="#B8925A">
+<ellipse cx="20" cy="13" rx="3.2" ry="6" transform="rotate(0 20 20)"/><ellipse cx="20" cy="13" rx="3.2" ry="6" transform="rotate(72 20 20)"/><ellipse cx="20" cy="13" rx="3.2" ry="6" transform="rotate(144 20 20)"/><ellipse cx="20" cy="13" rx="3.2" ry="6" transform="rotate(216 20 20)"/><ellipse cx="20" cy="13" rx="3.2" ry="6" transform="rotate(288 20 20)"/>
+<circle cx="20" cy="20" r="2.4" fill="#B8925A" opacity=".6"/>
+<ellipse cx="60" cy="53" rx="2.6" ry="5" transform="rotate(0 60 60)"/><ellipse cx="60" cy="53" rx="2.6" ry="5" transform="rotate(72 60 60)"/><ellipse cx="60" cy="53" rx="2.6" ry="5" transform="rotate(144 60 60)"/><ellipse cx="60" cy="53" rx="2.6" ry="5" transform="rotate(216 60 60)"/><ellipse cx="60" cy="53" rx="2.6" ry="5" transform="rotate(288 60 60)"/>
+</g></pattern></defs>
+<rect width="800" height="1000" fill="#F1E8DA"/>
+<path d="M140 1000 L140 360 A260 260 0 0 1 660 360 L660 1000 Z" fill="#E8C9C0"/>
+<ellipse cx="400" cy="935" rx="260" ry="18" fill="#2E2A27" opacity=".08"/>
+<g>
+<path d="M300 250 Q400 300 500 250 L590 285 L628 395 L570 410 L548 350 L540 450 Q400 470 260 450 L252 350 L230 410 L172 395 L210 285 Z M262 480 Q400 500 538 480 Q640 700 700 910 L100 910 Q160 700 262 480 Z" fill="#8C3F45" fill-rule="evenodd"/>
+<path d="M300 250 Q400 300 500 250 L590 285 L628 395 L570 410 L548 350 L540 450 Q400 470 260 450 L252 350 L230 410 L172 395 L210 285 Z M262 480 Q400 500 538 480 Q640 700 700 910 L100 910 Q160 700 262 480 Z" fill="url(#pbq5qv)" fill-rule="evenodd" opacity="0.9"/>
+</g>
+<path d="M340 262 Q400 340 460 262" fill="none" stroke="#B8925A" stroke-width="3" stroke-dasharray="6 5"/>
+<path d="M112 875 Q400 915 688 875" fill="none" stroke="#B8925A" stroke-width="5" stroke-dasharray="9 6"/>
+<path d="M140 800 Q400 835 660 800" fill="none" stroke="#B8925A" stroke-width="3" stroke-dasharray="6 6"/>
+</svg>

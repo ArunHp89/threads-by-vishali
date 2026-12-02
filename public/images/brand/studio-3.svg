@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<rect width="800" height="1000" fill="#F1E8DA"/>
+<rect width="800" height="1000" fill="#F1E8DA"/>
+<path d="M80 760 C 220 600, 380 820, 520 640 S 760 520, 760 420" fill="none" stroke="#C9A35B" stroke-width="34" stroke-linecap="round"/>
+<path d="M80 760 C 220 600, 380 820, 520 640 S 760 520, 760 420" fill="none" stroke="#5B4335" stroke-width="2" stroke-dasharray="2 14"/>
+<g transform="translate(330 330) rotate(-30)">
+<circle cx="-70" cy="140" r="44" fill="none" stroke="#2E2A27" stroke-width="14"/>
+<circle cx="70" cy="140" r="44" fill="none" stroke="#2E2A27" stroke-width="14"/>
+<path d="M-40 105 L18 -200 L28 -198 L-20 110 Z M40 105 L-18 -200 L-28 -198 L20 110 Z" fill="#DCCBB4" stroke="#5B4335" stroke-width="3"/>
+</g>
+<ellipse cx="600" cy="201.5" rx="18.2" ry="33.6" transform="rotate(0 600 240)" fill="none" stroke="#8C3F45" stroke-width="5" stroke-dasharray="7.777777777777778 5" stroke-linecap="round"/><ellipse cx="600" cy="201.5" rx="18.2" ry="33.6" transform="rotate(60 600 240)" fill="none" stroke="#8C3F45" stroke-width="5" stroke-dasharray="7.777777777777778 5" stroke-linecap="round"/><ellipse cx="600" cy="201.5" rx="18.2" ry="33.6" transform="rotate(120 600 240)" fill="none" stroke="#8C3F45" stroke-width="5" stroke-dasharray="7.777777777777778 5" stroke-linecap="round"/><ellipse cx="600" cy="201.5" rx="18.2" ry="33.6" transform="rotate(180 600 240)" fill="none" stroke="#8C3F45" stroke-width="5" stroke-dasharray="7.777777777777778 5" stroke-linecap="round"/><ellipse cx="600" cy="201.5" rx="18.2" ry="33.6" transform="rotate(240 600 240)" fill="none" stroke="#8C3F45" stroke-width="5" stroke-dasharray="7.777777777777778 5" stroke-linecap="round"/><ellipse cx="600" cy="201.5" rx="18.2" ry="33.6" transform="rotate(300 600 240)" fill="none" stroke="#8C3F45" stroke-width="5" stroke-dasharray="7.777777777777778 5" stroke-linecap="round"/><circle cx="600" cy="240" r="11.200000000000001" fill="#B8925A"/>
+<text x="400" y="972" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="22" fill="#7A5C48" opacity=".7">Studio photograph</text>
+</svg>
