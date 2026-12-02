@@ -20,7 +20,7 @@ export const siteConfig = {
   instagramUrl: 'https://www.instagram.com/threadsbyvishali/',
 
   /** Public site address, used in WhatsApp messages when a page URL is shared. Leave '' to use the current address. */
-  siteUrl: 'https://threads-by-vishali.vercel.app' as string,
+  siteUrl: '' as string,
 
   /** Shown in the footer and contact section. */
   location: 'Ships across India',

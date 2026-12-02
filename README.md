@@ -148,10 +148,6 @@ All images except the first one on each page are lazy-loaded.
 
 ## Deploying
 
-The live site is **https://threads-by-vishali.vercel.app**. The Vercel project is connected to this GitHub repository, so every push to `main` builds and deploys it automatically.
-
-To host it somewhere else:
-
 The output in `dist/` is a static site that any host can serve:
 
 - **Netlify** or **Vercel**: connect the repository, build command `npm run build`, output directory `dist`. The `_redirects` and `vercel.json` files already send every route to `index.html`.
