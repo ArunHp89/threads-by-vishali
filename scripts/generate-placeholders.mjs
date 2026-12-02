@@ -327,7 +327,6 @@ write('brand/designer.svg', portraitImage())
 write('brand/studio-1.svg', studioImage(1))
 write('brand/studio-2.svg', studioImage(2))
 write('brand/studio-3.svg', studioImage(3))
-write('og-cover.svg', ogImage())
-writeFileSync(join(root, '..', 'favicon.svg'), favicon())
+// The favicon and share image now come from the real logo (see /brand).
 
 console.log(`Wrote ${Object.keys(looks).length * 3 + 6} images to public/images`)
