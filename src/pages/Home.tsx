@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom'
 import { WhatsAppIcon } from '../components/icons'
 import { Img } from '../components/Img'
+import { LoopVideo } from '../components/LoopVideo'
 import { Marquee, Ornament, Reveal } from '../components/Motion'
 import { ProductCard, ProductGrid } from '../components/ProductCard'
 import { ContactBand, CustomDesignBand, InstagramGallery, Testimonials } from '../components/Sections'
 import { StitchLine } from '../components/StitchLine'
 import { categories } from '../data/categories'
 import { getAllProducts, getPopularProducts } from '../data/products'
-import { stock } from '../lib/stock'
 import { usePageMeta } from '../lib/usePageMeta'
 import { buildWhatsAppUrl, generalMessage } from '../lib/whatsapp'
 
@@ -31,17 +31,12 @@ export default function Home() {
     <>
       {/* ---------- Hero ---------- */}
       <section className="relative bg-maroon-deep text-ivory lg:grid lg:min-h-[calc(100svh-7.25rem)] lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="relative h-[82svh] min-h-[540px] overflow-hidden lg:order-2 lg:h-auto lg:min-h-0">
-          <Img
-            image={stock('hero/fashion-hero', 'images/brand/hero.svg', 'A bride in a red lehenga with a gold-embroidered dupatta')}
-            sizes="(min-width: 1024px) 55vw, 100vw"
-            priority
-            className="kenburns object-[center_22%]"
-          />
+        <div className="relative h-[68svh] min-h-[460px] overflow-hidden lg:order-2 lg:h-auto lg:min-h-0">
+          <LoopVideo name="hero-bridal" label="A bride in a red embroidered lehenga and kundan jewellery" priority className="object-[center_22%]" />
           <div className="absolute inset-0 bg-gradient-to-t from-maroon-deep via-maroon-deep/35 to-transparent lg:bg-gradient-to-r lg:from-maroon-deep/70 lg:via-transparent" />
         </div>
 
-        <div className="absolute inset-x-0 bottom-0 px-5 pb-10 sm:px-8 lg:static lg:flex lg:flex-col lg:justify-center lg:px-14 lg:py-20 xl:px-20">
+        <div className="relative -mt-16 px-5 pb-12 sm:-mt-24 sm:px-8 lg:static lg:mt-0 lg:flex lg:flex-col lg:justify-center lg:px-14 lg:py-20 xl:px-20">
           <Ornament className="hero-rise text-gold" />
           <h1 className="hero-rise mt-5 text-[3.25rem] leading-[0.98] text-ivory [animation-delay:150ms] sm:text-7xl xl:text-[6.25rem]">
             Every stitch tells a story
@@ -109,8 +104,12 @@ export default function Home() {
       </section>
 
       {/* ---------- Featured creations ---------- */}
-      <section aria-labelledby="featured-title" className="bg-maroon text-ivory">
-        <div className="container-page py-14 sm:py-20 lg:py-28">
+      <section aria-labelledby="featured-title" className="relative overflow-hidden bg-maroon text-ivory">
+        <div className="absolute inset-0 opacity-25" aria-hidden="true">
+          <LoopVideo name="bg-red-silk" />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-b from-maroon/40 via-maroon/75 to-maroon" aria-hidden="true" />
+        <div className="container-page relative py-14 sm:py-20 lg:py-28">
           <Reveal className="flex flex-col items-center text-center">
             <Ornament className="text-gold" />
             <h2 id="featured-title" className="mt-4 text-4xl text-ivory sm:text-6xl">
@@ -131,6 +130,31 @@ export default function Home() {
             </Link>
           </div>
         </div>
+      </section>
+
+      {/* ---------- Bridal banner ---------- */}
+      <section aria-labelledby="bridal-title" className="relative overflow-hidden bg-maroon-deep text-ivory">
+        <div className="absolute inset-0">
+          <LoopVideo name="bridal-henna" label="A bride's hennaed hands with red bangles on an embroidered lehenga" />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-maroon-deep via-maroon-deep/70 to-maroon-deep/20 sm:bg-gradient-to-r sm:from-maroon-deep/95 sm:via-maroon-deep/60 sm:to-transparent" />
+        <Reveal className="container-page relative flex min-h-[30rem] flex-col justify-end py-14 sm:min-h-[34rem] sm:justify-center lg:min-h-[38rem]">
+          <Ornament className="text-gold" />
+          <h2 id="bridal-title" className="mt-4 max-w-xl text-4xl text-ivory sm:text-6xl">
+            Bridal work, stitched for your day
+          </h2>
+          <p className="mt-4 max-w-md text-lg leading-relaxed text-ivory/85">
+            Zardozi and maggam blouses, lehengas and trousseau hankies, planned with you on WhatsApp from the first sketch.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link to="/custom-design?type=custom-clothing" className="btn-light px-8">
+              Plan your bridal order
+            </Link>
+            <Link to="/collections/blouse-designing" className="btn border border-gold/70 px-8 text-gold-soft hover:bg-gold hover:text-maroon-deep">
+              See bridal blouses
+            </Link>
+          </div>
+        </Reveal>
       </section>
 
       <CustomDesignBand />

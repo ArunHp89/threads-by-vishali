@@ -163,6 +163,24 @@ The output in `dist/` is a static site that any host can serve:
 
 ---
 
+## Videos
+
+Short silent loops live in `public/videos/` (`name.mp4` plus a `name.jpg` poster). They were cut from the 12 source clips to 5–10 seconds, scaled to 720–1280 px and compressed (about 10 MB in total, from 127 MB).
+
+| Video | Where |
+| --- | --- |
+| `hero-bridal` | Homepage hero |
+| `bridal-henna` | Homepage bridal banner |
+| `bg-red-silk` | Background of "Featured creations" |
+| `bg-beige-gold` | Background of the WhatsApp contact band |
+| `phulkari-hands`, `blouse-zardozi`, `floral-embroidery`, `boutique-lehenga`, `embroidery-hoop` | First gallery tile of the matching collection (`video` in `src/data/categories.ts`) |
+| `tailor-chalk`, `threading-needle` | About page, process steps 3 and 4 |
+| `hand-embroidery` | About page, "The craft, up close" |
+
+`src/components/LoopVideo.tsx` plays a clip only while it is on screen and pauses it after. Only the hero loads straight away. Visitors with reduced motion or Data Saver turned on see the poster image instead.
+
+To add a clip: `ffmpeg -i in.mp4 -t 8 -an -vf "scale=720:-2,fps=30,format=yuv420p" -c:v libx264 -preset veryfast -crf 28 -movflags +faststart public/videos/name.mp4`, then save one frame as `public/videos/name.jpg`.
+
 ## Logo
 
 Vishali's logo set is in `brand/`: the maroon set used on the site (`brand/maroon/`), a teal alternative (`brand/teal/`), `instagram-profile-1080.png` for Instagram or WhatsApp, and `share-image-1200x630.png` for link previews.

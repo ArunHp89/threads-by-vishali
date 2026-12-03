@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Img } from '../components/Img'
+import { LoopVideo } from '../components/LoopVideo'
 import { ProductCard } from '../components/ProductCard'
 import { ContactBand, InstagramGallery } from '../components/Sections'
 import { Ornament, Reveal } from '../components/Motion'
@@ -33,12 +34,17 @@ const studioImages = [
 const processImages = [
   stock('studio/moodboard-01', 'images/products/festive-lehenga-set-2.svg'),
   stock('textures/fabric-swatches-01', 'images/brand/studio-2.svg'),
-  stock('stitching/pattern-cutting', 'images/brand/studio-3.svg'),
-  stock('embroidery/needlework-01', 'images/products/wildflower-hoop-art-2.svg'),
 ]
 
+/** Steps 3 and 4 are short clips instead of photos (files in /public/videos). */
+const processVideos = [
+  { name: 'tailor-chalk', label: 'Marking a pattern on fabric with tailor’s chalk and a ruler' },
+  { name: 'threading-needle', label: 'Threading a needle by hand' },
+]
+
+const craftVideo = { name: 'hand-embroidery', label: 'Hands stitching white floral embroidery on a frame', caption: 'Hand stitches, one at a time' }
+
 const craftDetails = [
-  { ...stock('embroidery/hand-embroidery-01', 'images/products/wildflower-hoop-art-2.svg'), caption: 'Hand stitches, one at a time' },
   { ...stock('hanky-designs/embroidered-linen-01', 'images/products/bridal-maggam-blouse-2.svg'), caption: 'Tonal embroidery on linen' },
   { ...stock('stitching/tape-and-scissors', 'images/products/monogram-hanky-2.svg'), caption: 'Measured, cut, finished' },
 ]
@@ -133,7 +139,11 @@ export default function About() {
             ].map(([title, text], i) => (
               <li key={title}>
                 <div className="mb-4 aspect-square overflow-hidden bg-cream sm:mb-5 sm:aspect-[4/5]">
-                  <Img image={processImages[i]} sizes="(min-width: 768px) 25vw, 100vw" onFallback={() => setProcessPlaceholders(true)} />
+                  {processImages[i] ? (
+                    <Img image={processImages[i]} sizes="(min-width: 768px) 25vw, 100vw" onFallback={() => setProcessPlaceholders(true)} />
+                  ) : (
+                    <LoopVideo name={processVideos[i - processImages.length].name} label={processVideos[i - processImages.length].label} />
+                  )}
                 </div>
                 <div className="border-t border-gold/40 pt-5">
                 <span className="font-display text-3xl italic text-gold">{i + 1}</span>
@@ -154,8 +164,16 @@ export default function About() {
         </h2>
         <p className="lede mt-4 max-w-xl">The part you notice when you hold it: the stitches, the finishing, the inside seams.</p>
         <ul className="-mx-5 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:mt-10 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:px-0">
+          <Reveal as="li" image className="w-[72%] shrink-0 snap-start sm:w-auto">
+            <figure>
+              <div className="aspect-square overflow-hidden bg-cream">
+                <LoopVideo name={craftVideo.name} label={craftVideo.label} />
+              </div>
+              <figcaption className="mt-3 font-display text-lg italic text-walnut">{craftVideo.caption}</figcaption>
+            </figure>
+          </Reveal>
           {craftDetails.map((d, i) => (
-            <Reveal as="li" image delay={i * 120} key={d.src} className="w-[72%] shrink-0 snap-start sm:w-auto">
+            <Reveal as="li" image delay={(i + 1) * 120} key={d.src} className="w-[72%] shrink-0 snap-start sm:w-auto">
               <figure>
                 <div className="aspect-square overflow-hidden bg-cream">
                   <Img image={d} sizes="(min-width: 640px) 33vw, 100vw" onFallback={() => setCraftPlaceholders(true)} />

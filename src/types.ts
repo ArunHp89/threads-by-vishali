@@ -32,6 +32,8 @@ export interface Category {
   offerings: string[]
   cover: ImageAsset
   gallery: ImageAsset[]
+  /** Optional looping clip shown in place of the first gallery photo (file name in /public/videos) */
+  video?: { name: string; label: string }
 }
 
 export interface CustomizationGroup {

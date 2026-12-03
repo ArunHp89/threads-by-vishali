@@ -19,6 +19,7 @@ export const categories: Category[] = [
       'Alterations and refits for outfits you already own',
     ],
     cover: stock('hero/fashion-hero-alt', ph('floral-designer-suit', 1)),
+    video: { name: 'phulkari-hands', label: 'Hands embroidering a phulkari border on a suit' },
     gallery: [
       stock('suits/designer-suit-01', ph('floral-designer-suit', 1)),
       stock('fashion/kurti-01', ph('ivory-chikankari-anarkali', 1)),
@@ -40,6 +41,7 @@ export const categories: Category[] = [
       'Matching blouse for your saree fabric',
     ],
     cover: stock('stitching/blouse-design-02', ph('madder-silk-blouse', 1)),
+    video: { name: 'blouse-zardozi', label: 'Close-up of red bridal fabric with gold zardozi work' },
     gallery: [
       stock('stitching/blouse-design-02', ph('madder-silk-blouse', 1)),
       stock('stitching/blouse-design-01', ph('boat-neck-brocade-blouse', 1)),
@@ -61,6 +63,7 @@ export const categories: Category[] = [
       'Embroidery on fabric you send in',
     ],
     cover: stock('embroidery/hand-embroidery-02', ph('wildflower-hoop-art', 1)),
+    video: { name: 'floral-embroidery', label: 'White floral embroidery being stitched by hand' },
     gallery: [
       stock('embroidery/hand-embroidery-02', ph('wildflower-hoop-art', 1)),
       stock('embroidery/hand-embroidery-01', ph('embroidered-yoke-add-on', 1)),
@@ -103,6 +106,7 @@ export const categories: Category[] = [
       'Matching family outfits',
     ],
     cover: stock('fashion/fashion-editorial-03', ph('festive-lehenga-set', 1)),
+    video: { name: 'boutique-lehenga', label: 'A woman twirling in a red embroidered lehenga in a boutique' },
     gallery: [
       stock('fashion/fashion-editorial-03', ph('festive-lehenga-set', 1)),
       stock('studio/designer-dress-form', ph('linen-co-ord-set', 1)),
@@ -144,6 +148,7 @@ export const categories: Category[] = [
       'Personalised return gifts',
     ],
     cover: stock('hanky-designs/embroidered-hanky-03', ph('name-hoop-keepsake', 1)),
+    video: { name: 'embroidery-hoop', label: 'Flowers being embroidered in a hoop' },
     gallery: [
       stock('hanky-designs/embroidered-hanky-03', ph('name-hoop-keepsake', 1)),
       stock('embroidery/needlework-01', ph('baby-keepsake-hanky', 1)),

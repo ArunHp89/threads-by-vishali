@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { WhatsAppIcon } from '../components/icons'
 import { Img } from '../components/Img'
+import { LoopVideo } from '../components/LoopVideo'
 import { ProductGrid } from '../components/ProductCard'
 import { Breadcrumbs, CustomDesignBand } from '../components/Sections'
 import { categories, getCategory } from '../data/categories'
@@ -21,6 +22,7 @@ export default function CategoryPage() {
   if (!category) return <NotFound />
 
   const products = getProductsByCategory(category.slug)
+  const photos = category.video ? category.gallery.slice(1) : category.gallery
   const others = categories.filter((c) => c.slug !== category.slug)
 
   return (
@@ -65,13 +67,17 @@ export default function CategoryPage() {
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
               {category.gallery.map((image, i) => (
                 <div key={image.src + i} className={`overflow-hidden bg-cream ${i === 0 ? 'arch col-span-2 aspect-[4/5] sm:aspect-[5/5]' : 'aspect-[4/5]'} ${i === 3 ? 'hidden sm:block' : ''}`}>
-                  <Img image={image} priority={i === 0} sizes={i === 0 ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 25vw, 50vw'} onFallback={() => setPlaceholders(true)} />
+                  {i === 0 && category.video ? (
+                    <LoopVideo name={category.video.name} label={category.video.label} priority />
+                  ) : (
+                    <Img image={image} priority={i === 0} sizes={i === 0 ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 25vw, 50vw'} onFallback={() => setPlaceholders(true)} />
+                  )}
                 </div>
               ))}
             </div>
-            {!placeholders && creditLine(category.gallery) && (
+            {!placeholders && creditLine(photos) && (
               <figcaption className="mt-3 text-sm text-brown">
-                Reference photos. {creditLine(category.gallery)}.
+                Reference photos. {creditLine(photos)}.
               </figcaption>
             )}
           </figure>
