@@ -4,3 +4,4 @@ raw/
 .vercel/
 scripts/download-log.json
 .DS_Store
+*.tsbuildinfo
