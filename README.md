@@ -165,17 +165,15 @@ The output in `dist/` is a static site that any host can serve:
 
 ## Videos
 
-Short silent loops live in `public/videos/` (`name.mp4` plus a `name.jpg` poster). They were cut from the 12 source clips to 5–10 seconds, scaled to 720–1280 px and compressed (about 10 MB in total, from 127 MB).
+Short silent loops from Vishali's studio live in `public/videos/` (`name.mp4` plus a `name.jpg` poster). They were cut from the 10 source clips to 6–9 seconds, scaled to 720–1280 px and compressed (about 6.4 MB in total).
 
 | Video | Where |
 | --- | --- |
-| `hero-bridal` | Homepage hero |
-| `bridal-henna` | Homepage bridal banner |
-| `bg-red-silk` | Background of "Featured creations" |
-| `bg-beige-gold` | Background of the WhatsApp contact band |
-| `phulkari-hands`, `blouse-zardozi`, `floral-embroidery`, `boutique-lehenga`, `embroidery-hoop` | First gallery tile of the matching collection (`video` in `src/data/categories.ts`) |
-| `tailor-chalk`, `threading-needle` | About page, process steps 3 and 4 |
-| `hand-embroidery` | About page, "The craft, up close" |
+| `hero-kurta` | Homepage hero |
+| `studio-machine-embroidery` | Homepage "Made by hand in our studio" banner |
+| `suit-stitching`, `hand-embroidery-suit`, `cutting-fabric`, `hoop-embroidery` | First gallery tile of Suit & Dress Stitching, Hand Embroidery, Custom Clothing and Personalized Creations (`video` in `src/data/categories.ts`) |
+| `ironing-fabric`, `measuring-fabric`, `hand-stitching-dupatta` | About page, process steps 2–4 |
+| `machine-stitching` | About page, "The craft, up close" |
 
 `src/components/LoopVideo.tsx` plays a clip only while it is on screen and pauses it after. Only the hero loads straight away. Visitors with reduced motion or Data Saver turned on see the poster image instead.
 

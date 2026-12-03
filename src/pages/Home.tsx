@@ -32,7 +32,7 @@ export default function Home() {
       {/* ---------- Hero ---------- */}
       <section className="relative bg-maroon-deep text-ivory lg:grid lg:min-h-[calc(100svh-7.25rem)] lg:grid-cols-[0.95fr_1.05fr]">
         <div className="relative h-[68svh] min-h-[460px] overflow-hidden lg:order-2 lg:h-auto lg:min-h-0">
-          <LoopVideo name="hero-bridal" label="A bride in a red embroidered lehenga and kundan jewellery" priority className="object-[center_22%]" />
+          <LoopVideo name="hero-kurta" label="A model showing a purple kurta with red hand embroidery" priority className="object-[center_30%]" />
           <div className="absolute inset-0 bg-gradient-to-t from-maroon-deep via-maroon-deep/35 to-transparent lg:bg-gradient-to-r lg:from-maroon-deep/70 lg:via-transparent" />
         </div>
 
@@ -104,11 +104,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Featured creations ---------- */}
-      <section aria-labelledby="featured-title" className="relative overflow-hidden bg-maroon text-ivory">
-        <div className="absolute inset-0 opacity-25" aria-hidden="true">
-          <LoopVideo name="bg-red-silk" />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-maroon/40 via-maroon/75 to-maroon" aria-hidden="true" />
+      <section aria-labelledby="featured-title" className="bg-maroon text-ivory">
         <div className="container-page relative py-14 sm:py-20 lg:py-28">
           <Reveal className="flex flex-col items-center text-center">
             <Ornament className="text-gold" />
@@ -132,26 +128,26 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- Bridal banner ---------- */}
-      <section aria-labelledby="bridal-title" className="relative overflow-hidden bg-maroon-deep text-ivory">
+      {/* ---------- Studio banner ---------- */}
+      <section aria-labelledby="studio-title" className="relative overflow-hidden bg-maroon-deep text-ivory">
         <div className="absolute inset-0">
-          <LoopVideo name="bridal-henna" label="A bride's hennaed hands with red bangles on an embroidered lehenga" />
+          <LoopVideo name="studio-machine-embroidery" label="Colourful flowers being embroidered on a machine in the studio" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-maroon-deep via-maroon-deep/70 to-maroon-deep/20 sm:bg-gradient-to-r sm:from-maroon-deep/95 sm:via-maroon-deep/60 sm:to-transparent" />
         <Reveal className="container-page relative flex min-h-[30rem] flex-col justify-end py-14 sm:min-h-[34rem] sm:justify-center lg:min-h-[38rem]">
           <Ornament className="text-gold" />
-          <h2 id="bridal-title" className="mt-4 max-w-xl text-4xl text-ivory sm:text-6xl">
-            Bridal work, stitched for your day
+          <h2 id="studio-title" className="mt-4 max-w-xl text-4xl text-ivory sm:text-6xl">
+            Made by hand in our studio
           </h2>
           <p className="mt-4 max-w-md text-lg leading-relaxed text-ivory/85">
-            Zardozi and maggam blouses, lehengas and trousseau hankies, planned with you on WhatsApp from the first sketch.
+            Machine and hand embroidery, cutting, stitching and pressing. Every piece is made in the studio, one at a time.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link to="/custom-design?type=custom-clothing" className="btn-light px-8">
-              Plan your bridal order
+            <Link to="/custom-design" className="btn-light px-8">
+              Request a custom design
             </Link>
-            <Link to="/collections/blouse-designing" className="btn border border-gold/70 px-8 text-gold-soft hover:bg-gold hover:text-maroon-deep">
-              See bridal blouses
+            <Link to="/collections/hand-embroidery" className="btn border border-gold/70 px-8 text-gold-soft hover:bg-gold hover:text-maroon-deep">
+              See hand embroidery
             </Link>
           </div>
         </Reveal>

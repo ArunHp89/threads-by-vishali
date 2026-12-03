@@ -33,16 +33,16 @@ const studioImages = [
 
 const processImages = [
   stock('studio/moodboard-01', 'images/products/festive-lehenga-set-2.svg'),
-  stock('textures/fabric-swatches-01', 'images/brand/studio-2.svg'),
 ]
 
-/** Steps 3 and 4 are short clips instead of photos (files in /public/videos). */
+/** Steps 2 to 4 are clips from the studio (files in /public/videos). */
 const processVideos = [
-  { name: 'tailor-chalk', label: 'Marking a pattern on fabric with tailor’s chalk and a ruler' },
-  { name: 'threading-needle', label: 'Threading a needle by hand' },
+  { name: 'ironing-fabric', label: 'Pressing printed fabric before cutting' },
+  { name: 'measuring-fabric', label: 'Measuring fabric with a scale and marking it' },
+  { name: 'hand-stitching-dupatta', label: 'Hand stitching an embroidered dupatta' },
 ]
 
-const craftVideo = { name: 'hand-embroidery', label: 'Hands stitching white floral embroidery on a frame', caption: 'Hand stitches, one at a time' }
+const craftVideo = { name: 'machine-stitching', label: 'Pink fabric being stitched on a sewing machine', caption: 'Stitched on the machine, finished by hand' }
 
 const craftDetails = [
   { ...stock('hanky-designs/embroidered-linen-01', 'images/products/bridal-maggam-blouse-2.svg'), caption: 'Tonal embroidery on linen' },

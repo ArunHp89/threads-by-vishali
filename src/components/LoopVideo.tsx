@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { asset } from '../lib/format'
 
 interface LoopVideoProps {
-  /** File name in /public/videos without extension, e.g. 'hero-bridal' (needs .mp4 and .jpg) */
+  /** File name in /public/videos without extension, e.g. 'hero-kurta' (needs .mp4 and .jpg) */
   name: string
   className?: string
   /** Describe the video for screen readers. Leave empty for purely decorative backgrounds. */

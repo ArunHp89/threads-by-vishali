@@ -5,7 +5,6 @@ import { INSTAGRAM_IS_SAMPLE, instagramPosts, processSteps, testimonials, TESTIM
 import { buildWhatsAppUrl, generalMessage } from '../lib/whatsapp'
 import { InstagramIcon, WhatsAppIcon } from './icons'
 import { Img } from './Img'
-import { LoopVideo } from './LoopVideo'
 import { Ornament, Reveal } from './Motion'
 
 /* ---------------- Breadcrumbs ---------------- */
@@ -157,12 +156,8 @@ export function Testimonials() {
 /* ---------------- WhatsApp contact band ---------------- */
 export function ContactBand() {
   return (
-    <section aria-labelledby="contact-title" className="relative overflow-hidden bg-blush">
-      <div className="absolute inset-0" aria-hidden="true">
-        <LoopVideo name="bg-beige-gold" />
-      </div>
-      <div className="absolute inset-0 bg-blush/80" aria-hidden="true" />
-      <Reveal className="container-page relative py-14 text-center sm:py-20 lg:py-28">
+    <section aria-labelledby="contact-title" className="bg-blush">
+      <Reveal className="container-page py-14 text-center sm:py-20 lg:py-28">
       <Ornament className="justify-center text-madder" />
       <h2 id="contact-title" className="mx-auto mt-6 max-w-2xl text-4xl sm:text-6xl">
         Start your order on WhatsApp
