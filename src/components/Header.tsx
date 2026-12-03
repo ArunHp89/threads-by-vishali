@@ -4,6 +4,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { siteConfig } from '../config/site'
 import { buildWhatsAppUrl, generalMessage } from '../lib/whatsapp'
 import { InstagramIcon, WhatsAppIcon } from './icons'
+import { LogoMark } from './LogoMark'
 import { Buti } from './Motion'
 
 const nav = [
@@ -12,10 +13,13 @@ const nav = [
   { to: '/about', label: 'About Vishali' },
 ]
 
-export function Logo({ className = '' }: { className?: string }) {
+export function Logo({ className = '', ground }: { className?: string; ground?: string }) {
   return (
-    <span className={`font-display leading-none ${className}`}>
-      Threads <span className="italic">by</span> Vishali
+    <span className={`inline-flex items-center gap-2.5 sm:gap-3 ${className}`}>
+      <LogoMark ground={ground} className="h-[2.1em] w-auto shrink-0" />
+      <span className="whitespace-nowrap font-display leading-none">
+        Threads <span className="italic">by</span> Vishali
+      </span>
     </span>
   )
 }
@@ -54,7 +58,7 @@ export function Header() {
     </div>
     <header className="sticky top-0 z-40 border-b border-beige/70 bg-ivory/95 backdrop-blur-sm">
       <div className="container-page flex h-16 items-center justify-between gap-6 sm:h-20">
-        <Link to="/" className="text-[1.45rem] text-charcoal sm:text-[1.7rem]" aria-label={`${siteConfig.brandName}, home`}>
+        <Link to="/" className="min-w-0 text-[1.02rem] text-charcoal min-[360px]:text-[1.2rem] min-[400px]:text-[1.3rem] sm:text-[1.6rem]" aria-label={`${siteConfig.brandName}, home`}>
           <Logo />
         </Link>
 

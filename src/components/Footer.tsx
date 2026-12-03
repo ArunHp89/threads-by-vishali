@@ -14,7 +14,7 @@ export function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 sm:gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <Link to="/" className="text-3xl text-ivory">
-              <Logo />
+              <Logo ground="#4A1A22" />
             </Link>
             <Ornament className="mt-5 text-gold" />
             <p className="mt-5 max-w-sm leading-relaxed">
