@@ -163,10 +163,15 @@ The output in `dist/` is a static site that any host can serve:
 
 ---
 
+## Logo
+
+Vishali's logo set is in `brand/`: the maroon set used on the site (`brand/maroon/`), a teal alternative (`brand/teal/`), `instagram-profile-1080.png` for Instagram or WhatsApp, and `share-image-1200x630.png` for link previews.
+The site loads its copies from `public/brand/`: `monogram.svg` and `wordmark-header.svg` (the wordmark without its tagline) in the header, and `logo-circle.svg` in the footer. The favicon and phone icons (`public/favicon.svg`, `favicon-48.png`, `apple-touch-icon.png`, `icon-512.png`) are made from the monogram.
+
 ## Design notes
 
 - **Palette** (`src/index.css`): ivory `#FBF7F0`, cream `#F3EBDF`, blush `#ECD5CD`, muted brown `#7A5C48` and charcoal `#2E2A27`, with deep maroon `#4A1A22` bands, antique gold `#C4A06A` ornaments, and madder red `#8C3F45` for WhatsApp actions.
 - **Motion** (`src/components/Motion.tsx`): a slow zoom on the hero photo, a stitch line that draws itself, a scrolling ticker of crafts, photos that wipe in as you scroll, a second-photo swap on product hover, and a swipeable testimonial slider on phones. All of it switches off when the device asks for reduced motion.
 - **Type**: Bodoni Moda for headings (fashion editorial) and Jost for body text. Both are bundled locally through Fontsource, so no Google Fonts request is made.
-- **Signature details**: a gold buti flower and paisley ornament (`Ornament`, `Buti`), a dashed running-stitch line, and arch-topped photo frames.
+- **Signature details**: Vishali's embroidered V monogram, a gold buti flower and paisley ornament (`Ornament`, `Buti`), a dashed running-stitch line, and arch-topped photo frames.
 - **Accessibility**: semantic landmarks, skip link, visible focus states, labelled form fields with inline errors, `prefers-reduced-motion` support, 44 px+ touch targets.

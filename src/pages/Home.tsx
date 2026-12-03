@@ -157,7 +157,7 @@ export default function Home() {
       <section aria-labelledby="designer-title" className="bg-cream">
         <div className="container-page grid items-center gap-12 py-20 md:grid-cols-[0.8fr_1fr] lg:gap-24 lg:py-28">
           <Reveal image className="arch mx-auto aspect-[4/5] w-3/4 max-w-sm bg-blush md:w-full">
-            <Img image={{ src: 'images/brand/designer.svg', alt: 'Portrait of Vishali' }} />
+            <Img image={{ src: 'brand/monogram.svg', alt: 'Threads by Vishali monogram' }} className="!object-contain p-10 sm:p-14" />
           </Reveal>
           <Reveal>
             <h2 id="designer-title" className="text-4xl sm:text-5xl">

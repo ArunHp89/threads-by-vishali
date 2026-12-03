@@ -4,7 +4,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { siteConfig } from '../config/site'
 import { buildWhatsAppUrl, generalMessage } from '../lib/whatsapp'
 import { InstagramIcon, WhatsAppIcon } from './icons'
-import { LogoMark } from './LogoMark'
+import { asset } from '../lib/format'
 import { Buti } from './Motion'
 
 const nav = [
@@ -13,13 +13,18 @@ const nav = [
   { to: '/about', label: 'About Vishali' },
 ]
 
-export function Logo({ className = '', ground }: { className?: string; ground?: string }) {
+/** Vishali's logo: the embroidered V monogram beside the wordmark (files in /public/brand). */
+export function Logo({ className = '' }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 sm:gap-3 ${className}`}>
-      <LogoMark ground={ground} className="h-[2.1em] w-auto shrink-0" />
-      <span className="whitespace-nowrap font-display leading-none">
-        Threads <span className="italic">by</span> Vishali
-      </span>
+    <span className={`inline-flex items-center gap-2 sm:gap-3 ${className}`}>
+      <img src={asset('brand/monogram.svg')} alt="" width={338} height={252} className="h-10 w-auto sm:h-12" />
+      <img
+        src={asset('brand/wordmark-header.svg')}
+        alt="Threads by Vishali"
+        width={364}
+        height={108}
+        className="h-8 w-auto sm:h-10"
+      />
     </span>
   )
 }
@@ -58,7 +63,7 @@ export function Header() {
     </div>
     <header className="sticky top-0 z-40 border-b border-beige/70 bg-ivory/95 backdrop-blur-sm">
       <div className="container-page flex h-16 items-center justify-between gap-6 sm:h-20">
-        <Link to="/" className="min-w-0 text-[1.02rem] text-charcoal min-[360px]:text-[1.2rem] min-[400px]:text-[1.3rem] sm:text-[1.6rem]" aria-label={`${siteConfig.brandName}, home`}>
+        <Link to="/" className="min-w-0 shrink py-1" aria-label={`${siteConfig.brandName}, home`}>
           <Logo />
         </Link>
 

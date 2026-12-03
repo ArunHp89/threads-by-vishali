@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { siteConfig } from '../config/site'
 import { categories } from '../data/categories'
 import { buildWhatsAppUrl, generalMessage } from '../lib/whatsapp'
-import { Logo } from './Header'
+import { asset } from '../lib/format'
 import { InstagramIcon, WhatsAppIcon } from './icons'
 import { Ornament } from './Motion'
 
@@ -13,8 +13,8 @@ export function Footer() {
       <div className="container-page">
         <div className="grid gap-10 sm:grid-cols-2 sm:gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <Link to="/" className="text-3xl text-ivory">
-              <Logo ground="#4A1A22" />
+            <Link to="/" className="inline-block" aria-label="Threads by Vishali, home">
+              <img src={asset('brand/logo-circle.svg')} alt="Threads by Vishali, Handcrafted Comfort" width={432} height={432} loading="lazy" className="h-36 w-36 sm:h-40 sm:w-40" />
             </Link>
             <Ornament className="mt-5 text-gold" />
             <p className="mt-5 max-w-sm leading-relaxed">

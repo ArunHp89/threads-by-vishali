@@ -58,7 +58,7 @@ export default function About() {
           <StitchLine variant="loop" className="mt-5 h-10 w-full max-w-lg text-madder" />
         </div>
         <div className="arch mx-auto aspect-[4/5] w-4/5 max-w-sm bg-cream md:w-full md:max-w-none">
-          <Img image={{ src: 'images/brand/designer.svg', alt: 'Portrait of Vishali' }} priority />
+          <Img image={{ src: 'brand/monogram.svg', alt: 'Threads by Vishali monogram' }} priority className="!object-contain p-10 sm:p-14" />
         </div>
       </section>
 
